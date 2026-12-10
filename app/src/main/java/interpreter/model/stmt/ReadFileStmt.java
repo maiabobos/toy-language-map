@@ -5,18 +5,18 @@ import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
-import interpreter.model.type.IntType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements  IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IDictionary<String, IValue> symT = state.getSymTable();
         var heap = state.getHeap();
         if (!symT.isDefined(varName))
@@ -41,7 +41,7 @@ public record ReadFileStmt(IExp exp, String varName) implements  IStmt {
             throw new StatementException("ReadFile: the line read from " + filename + " is not an integer (" + e.getMessage() + ")");
         }
         symT.update(varName, new IntValue(n));
-        return state;
+        return Optional.empty();
     }
 
     @Override
