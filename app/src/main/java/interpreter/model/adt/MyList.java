@@ -9,24 +9,24 @@ public class MyList<T> implements IList<T> {
     private final List<T> list = new ArrayList<>();
 
     @Override
-    public void add(T v) {
+    public synchronized void add(T v) {
         list.add(v);
     }
 
     @Override
-    public T get(int pos) throws ADTException {
+    public synchronized T get(int pos) throws ADTException {
         if (list.size() <= pos || pos < 0)
             throw new ADTException("No element found at index " + pos);
         return list.get(pos);
     }
 
     @Override
-    public int size() {
+    public synchronized int size() {
         return list.size();
     }
 
     @Override
-    public List<T> toList() {
+    public synchronized List<T> toList() {
         return new ArrayList<>(list);
     }
 
