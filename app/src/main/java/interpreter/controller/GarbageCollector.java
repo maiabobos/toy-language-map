@@ -16,12 +16,6 @@ public final class GarbageCollector {
                 .collect(Collectors.toSet());
     }
 
-    public static Map<Integer, IValue> unsafeGarbageCollector(Set<Integer> symTableAddr, Map<Integer, IValue> heap) {
-        return heap.entrySet().stream()
-                .filter(e -> symTableAddr.contains(e.getKey()))
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-    }
-
     public static Set<Integer> reachableAddresses(Set<Integer> roots, Map<Integer, IValue> heap) {
         Set<Integer> reachable = new HashSet<>();
         Deque<Integer> toVisit = new ArrayDeque<>(roots);

@@ -132,11 +132,4 @@ class GarbageCollectorTest {
         GarbageCollector.safeGarbageCollector(Set.of(3), mutable);
         assertEquals(heap, mutable);
     }
-
-    @Test
-    void theUnsafeCollectorLosesALocationThatIsReachableOnlyThroughTheHeap() {
-        Set<Integer> roots = GarbageCollector.getAddrFromSymTable(symTable);
-        Map<Integer, IValue> kept = GarbageCollector.unsafeGarbageCollector(roots, heap);
-        assertEquals(Set.of(2, 3), kept.keySet());
-    }
 }
