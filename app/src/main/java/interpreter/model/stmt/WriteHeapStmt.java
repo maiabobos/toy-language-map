@@ -3,7 +3,9 @@ package interpreter.model.stmt;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
+import interpreter.model.type.IType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
@@ -25,6 +27,11 @@ public record WriteHeapStmt(String varName, IExp exp) implements  IStmt {
             throw new StatementException("WH: " + exp + " has type " + value.getType() + ", expected " + ref.locationType());
         state.getHeap().update(ref.address(), value);
         return Optional.empty();
+    }
+
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        return
     }
 
     @Override

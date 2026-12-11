@@ -119,7 +119,7 @@ public final class Examples {
                                     new PrintStmt(new VarExp("v")))));
 
     //Ex11: int v; Ref int a; v = 10; new(a, 22); fork(wH(a,30); v = 32; print(v); print(rH(a))); print(v);print(rH(a))
-    public static final IStmt E11 =
+    public static final IStmt EX11 =
             new CompStmt(new VarDeclStmt("v", new IntType()),
                     new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
                             new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(10))),
@@ -129,6 +129,15 @@ public final class Examples {
                                                             new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(32))),
                                                                     new CompStmt(new PrintStmt(new VarExp("v")), new PrintStmt(new ReadHeapExp(new VarExp("a")))))))
                                             , new CompStmt(new PrintStmt(new VarExp("v")), new PrintStmt(new ReadHeapExp(new VarExp("a")))))))));
+
+    public static final IStmt ExLAB =
+            new CompStmt(new VarDeclStmt("a", new IntType()),
+                    new CompStmt(new VarDeclStmt("b", new IntType()),
+                    new CompStmt(new AssignStmt("a", new ValueExp(new IntValue(1))),
+                            new CompStmt(new AssignStmt("b", new ValueExp(new IntValue(1))),
+                                    new CompStmt(new ForkStmt(
+                                            new CompStmt(new AssignStmt("b", new ValueExp(new IntValue(2))), new PrintStmt(new VarExp("b")))),
+                                            new PrintStmt(new VarExp("a")))))));
 
     public static final IStmt EX4 = fileExample("test.in");
 

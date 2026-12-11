@@ -57,7 +57,7 @@ class SchedulerTest {
 
     @Test
     void example11GivesTheResultOfTheSpecification() throws Exception {
-        PrgState main = PrgState.of(Examples.E11);
+        PrgState main = PrgState.of(Examples.EX11);
         var repo = new Repository(main, dir.resolve("log11.txt").toString());
 
         new Controller(repo, false).allStep();
