@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
 
 class MyHeapTest {
     private IHeap heap;
@@ -98,4 +100,5 @@ class MyHeapTest {
         heap.allocate(new IntValue(10));
         assertTrue(heap.toString().contains("10"));
     }
+
 }

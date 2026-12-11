@@ -11,6 +11,8 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,34 +31,55 @@ public class RepositoryTest {
         repo = new Repository(state, logFile.toString());
     }
 
+    // ---------- the list of program states ----------
+
     @Test
-    void getCrtPrgReturnsStateGivenToConstructor() {
-        assertSame(state, repo.getCrtPrg());
+    void theListContainsOnlyTheStateGivenToTheConstructor() {
+        List<PrgState> list = repo.getPrgList();
+
+        assertEquals(1, list.size());
+        assertSame(state, list.get(0));
     }
 
     @Test
-    void getCrtPrgReturnsSameStateOnEveryCall() {
-        assertSame(repo.getCrtPrg(), repo.getCrtPrg());
+    void changesMadeToAStateFromTheListAreVisibleThroughTheRepository() {
+        repo.getPrgList().get(0).getSymTable().put("v", new IntValue(1));
+        assertTrue(repo.getPrgList().get(0).getSymTable().isDefined("v"));
     }
 
     @Test
-    void changesMadeToReturnedStateVisibleThroughRepository() {
-        repo.getCrtPrg().getSymTable().put("v", new IntValue(1));
-        assertTrue(repo.getCrtPrg().getSymTable().isDefined("v"));
+    void getPrgListReturnsACopyOfTheList() {
+        repo.getPrgList().clear();
+        assertEquals(1, repo.getPrgList().size());
     }
+
+    @Test
+    void setPrgListStoresACopyOfTheList() {
+        PrgState other = PrgState.of(new NopStmt());
+        List<PrgState> list = new ArrayList<>(List.of(other));
+
+        repo.setPrgList(list);
+        list.clear();                                         // the caller changes its own list
+
+        assertEquals(1, repo.getPrgList().size());
+        assertSame(other, repo.getPrgList().get(0));
+    }
+
+    // ---------- the log file ----------
 
     @Test
     void logPrgStateExecWritesTheStateToTheLogFile() throws Exception {
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(state);
         String log = Files.readString(logFile);
+        assertTrue(log.contains("ID: " + state.getId()));
         assertTrue(log.contains("ExeStack:"));
         assertTrue(log.contains("FileTable:"));
     }
 
     @Test
     void logPrgStateExecAppendsInsteadOfOverwriting() throws Exception {
-        repo.logPrgStateExec();
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(state);
+        repo.logPrgStateExec(state);
         String log = Files.readString(logFile);
         assertEquals(2, log.split("ExeStack:", -1).length - 1);
     }
@@ -64,12 +87,12 @@ public class RepositoryTest {
     @Test
     void logToAnUnwritablePathThrowsAnInterpreterException() {
         var badRepo = new Repository(state, dir.resolve("no-such-folder/log.txt").toString());
-        assertThrows(MyException.class, badRepo::logPrgStateExec);        // must be a MyException so the menu can catch it
+        assertThrows(MyException.class, () -> badRepo.logPrgStateExec(state));   // a MyException, so the menu can catch it
     }
 
     @Test
     void theExceptionForAnUnwritablePathIsARepositoryException() {
         var badRepo = new Repository(state, dir.resolve("no-such-folder/log.txt").toString());
-        assertThrows(RepositoryException.class, badRepo::logPrgStateExec);
+        assertThrows(RepositoryException.class, () -> badRepo.logPrgStateExec(state));
     }
 }

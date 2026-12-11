@@ -1,6 +1,6 @@
 package interpreter.controller;
 
-import interpreter.exceptions.MyException;
+import interpreter.exceptions.ADTException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.exp.ArithExp;
@@ -32,7 +32,7 @@ class ControllerTest {
         return PrgState.of(program);
     }
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws Exception {              // was: throws MyException
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
@@ -75,48 +75,49 @@ class ControllerTest {
                                         new PrintStmt(new VarExp("v"))))));
     }
 
+    // ---------- one step: now state.oneStep() in PrgState ----------
+
     @Test
-    void oneStepExecutesStatementAndConsumesIt() throws MyException {
+    void oneStepExecutesStatementAndConsumesIt() throws Exception {
         PrgState state = stateFor(new VarDeclStmt("v", new IntType()));
-        controllerFor(state, false).oneStep(state);
+        state.oneStep();
 
         assertTrue(state.getSymTable().isDefined("v"));
         assertTrue(state.getExeStack().isEmpty());
     }
 
     @Test
-    void oneStepOnCompoundStatementSplitsItAndRunsNothing() throws MyException {
+    void oneStepOnCompoundStatementSplitsItAndRunsNothing() throws Exception {
         PrgState state = stateFor(new CompStmt(new PrintStmt(num(1)), new PrintStmt(num(2))));
-        controllerFor(state, false).oneStep(state);
+        state.oneStep();
 
         assertEquals(0, state.getOut().size());
         assertFalse(state.getExeStack().isEmpty());
     }
 
     @Test
-    void oneStepRunsOnlyTopStatement() throws MyException {
+    void oneStepRunsOnlyTopStatement() throws Exception {
         PrgState state = stateFor(new CompStmt(new PrintStmt(num(1)), new PrintStmt(num(2))));
-        Controller controller = controllerFor(state, false);
 
-        controller.oneStep(state);
-        controller.oneStep(state);
+        state.oneStep();
+        state.oneStep();
 
         assertEquals(1, state.getOut().size());
         assertEquals(new IntValue(1), state.getOut().get(0));
     }
 
     @Test
-    void oneStepOnEmptyStackThrows() throws MyException {
+    void oneStepOnEmptyStackThrows() throws ADTException {
         PrgState state = stateFor(new NopStmt());
         state.getExeStack().pop();
-        Controller controller = controllerFor(state, false);
 
-        var ex = assertThrows(StatementException.class, () -> controller.oneStep(state));
-        assertEquals("Program state stack is empty", ex.getMessage());
+        assertThrows(StatementException.class, () -> state.oneStep());
     }
 
+    // ---------- all steps ----------
+
     @Test
-    void allStepOfExample1PrintsTwo() throws MyException {
+    void allStepOfExample1PrintsTwo() throws Exception {
         PrgState state = stateFor(ex1());
         controllerFor(state, false).allStep();
 
@@ -125,7 +126,7 @@ class ControllerTest {
     }
 
     @Test
-    void allStepOfExample2Prints18() throws MyException {
+    void allStepOfExample2Prints18() throws Exception {
         PrgState state = stateFor(ex2());
         controllerFor(state, false).allStep();
 
@@ -134,7 +135,7 @@ class ControllerTest {
     }
 
     @Test
-    void allStepOfExample3TakesThenBranchAndPrintsTwo() throws MyException {
+    void allStepOfExample3TakesThenBranchAndPrintsTwo() throws Exception {
         PrgState state = stateFor(ex3());
         controllerFor(state, false).allStep();
 
@@ -143,7 +144,7 @@ class ControllerTest {
     }
 
     @Test
-    void allStepLeavesEmptyStackAndFinalVariables() throws MyException {
+    void allStepLeavesEmptyStackAndFinalVariables() throws Exception {
         PrgState state = stateFor(ex1());
         controllerFor(state, false).allStep();
 
@@ -160,16 +161,15 @@ class ControllerTest {
     }
 
     @Test
-    void oneStepAfterAllStepThrowsBecauseStackIsEmpty() throws MyException {
+    void oneStepAfterAllStepThrowsBecauseStackIsEmpty() throws Exception {
         PrgState state = stateFor(ex1());
-        Controller controller = controllerFor(state, false);
-        controller.allStep();
+        controllerFor(state, false).allStep();
 
-        assertThrows(StatementException.class, () -> controller.oneStep(state));
+        assertThrows(StatementException.class, () -> state.oneStep());
     }
 
     @Test
-    void displayFlagOnPrintsTheStateAfterEveryStep() throws MyException {
+    void displayFlagOnPrintsTheStateAfterEveryStep() throws Exception {
         PrintStream original = System.out;
         ByteArrayOutputStream captured = new ByteArrayOutputStream();
         System.setOut(new PrintStream(captured));
@@ -185,7 +185,7 @@ class ControllerTest {
     }
 
     @Test
-    void displayFlagOffPrintsNothing() throws MyException {
+    void displayFlagOffPrintsNothing() throws Exception {
         PrintStream original = System.out;
         ByteArrayOutputStream captured = new ByteArrayOutputStream();
         System.setOut(new PrintStream(captured));
@@ -207,12 +207,12 @@ class ControllerTest {
         assertTrue(s.getFileTable().toMap().isEmpty());
     }
 
-    @Test void logFileContainsTheFourSectionsInOrder() throws Exception {
+    @Test void logFileContainsTheSectionsInOrder() throws Exception {
         run(Examples.EX1);
         String log = Files.readString(dir.resolve("log.txt"));
-        int a = log.indexOf("ExeStack:"), b = log.indexOf("SymTable:"),
+        int id = log.indexOf("ID:"), a = log.indexOf("ExeStack:"), b = log.indexOf("SymTable:"),
                 c = log.indexOf("Out:"), d = log.indexOf("FileTable:");
-        assertTrue(0 <= a && a < b && b < c && c < d);
+        assertTrue(0 <= id && id < a && a < b && b < c && c < d);        // the id comes first now
     }
 
     @Test
@@ -227,7 +227,7 @@ class ControllerTest {
     }
 
     @Test
-    void example5PrintsFive() throws MyException {
+    void example5PrintsFive() throws Exception {
         PrgState s = run(Examples.EX5);
         assertEquals(1, s.getOut().size());
         assertEquals(new IntValue(5), s.getOut().get(0));

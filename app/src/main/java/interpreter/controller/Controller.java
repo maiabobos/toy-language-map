@@ -59,6 +59,7 @@ public class Controller {
         prgList.addAll(newPrgList);
 
         for (PrgState prg : prgList) repo.logPrgStateExec(prg);
+        for (PrgState prg : prgList) display(prg);
         repo.setPrgList(prgList);
     }
 
