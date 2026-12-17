@@ -130,14 +130,17 @@ public final class Examples {
                                                                     new CompStmt(new PrintStmt(new VarExp("v")), new PrintStmt(new ReadHeapExp(new VarExp("a")))))))
                                             , new CompStmt(new PrintStmt(new VarExp("v")), new PrintStmt(new ReadHeapExp(new VarExp("a")))))))));
 
-    public static final IStmt ExLAB =
-            new CompStmt(new VarDeclStmt("a", new IntType()),
-                    new CompStmt(new VarDeclStmt("b", new IntType()),
-                    new CompStmt(new AssignStmt("a", new ValueExp(new IntValue(1))),
-                            new CompStmt(new AssignStmt("b", new ValueExp(new IntValue(1))),
-                                    new CompStmt(new ForkStmt(
-                                            new CompStmt(new AssignStmt("b", new ValueExp(new IntValue(2))), new PrintStmt(new VarExp("b")))),
-                                            new PrintStmt(new VarExp("a")))))));
+    //int v; v = true
+    public static final IStmt BAD1 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new AssignStmt("v", new ValueExp(new BoolValue(true))));
+
+    //bool c; c = true; (if c then int x else int x); print(x)
+    public static final IStmt BAD2 =
+            new CompStmt(new VarDeclStmt("c", new BoolType()),
+                    new CompStmt(new AssignStmt("c", new ValueExp(new BoolValue(true))),
+                            new CompStmt(new IfStmt(new VarExp("c"), new VarDeclStmt("x", new IntType()),new VarDeclStmt("x", new IntType())),
+                                    new PrintStmt(new VarExp("x")))));
 
     public static final IStmt EX4 = fileExample("test.in");
 
