@@ -8,6 +8,7 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
 repositories {
@@ -30,9 +31,21 @@ java {
     }
 }
 
+javafx {
+    version = "25"
+    modules = listOf("javafx.controls", "javafx.fxml")
+}
+
 application {
     // Define the main class for the application.
+    mainClass = "interpreter.view.gui.GuiMain"
+}
+
+tasks.register<JavaExec>("runText") {
+    classpath = sourceSets["main"].runtimeClasspath
     mainClass = "interpreter.Main"
+    standardInput = System.`in`
+    workingDir = rootDir
 }
 
 tasks.named<JavaExec>("run") {

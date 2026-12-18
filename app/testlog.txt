@@ -1,0 +1,762 @@
+ExeStack:
+(int a; (int b; (a = (2 + (3 * 5)); (b = (a + 1); print(b)))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int a
+(int b; (a = (2 + (3 * 5)); (b = (a + 1); print(b))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(int b; (a = (2 + (3 * 5)); (b = (a + 1); print(b))))
+SymTable:
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+int b
+(a = (2 + (3 * 5)); (b = (a + 1); print(b)))
+SymTable:
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+(a = (2 + (3 * 5)); (b = (a + 1); print(b)))
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+a = (2 + (3 * 5))
+(b = (a + 1); print(b))
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+(b = (a + 1); print(b))
+SymTable:
+b --> 0
+a --> 17
+Out:
+FileTable:
+
+ExeStack:
+b = (a + 1)
+print(b)
+SymTable:
+b --> 0
+a --> 17
+Out:
+FileTable:
+
+ExeStack:
+print(b)
+SymTable:
+b --> 18
+a --> 17
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+b --> 18
+a --> 17
+Out:
+18
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+(bool a; (int v; (a = true; ((if a then v = 2 else v = 3); print(v)))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+bool a
+(int v; (a = true; ((if a then v = 2 else v = 3); print(v))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(int v; (a = true; ((if a then v = 2 else v = 3); print(v))))
+SymTable:
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+int v
+(a = true; ((if a then v = 2 else v = 3); print(v)))
+SymTable:
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+(a = true; ((if a then v = 2 else v = 3); print(v)))
+SymTable:
+v --> 0
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+a = true
+((if a then v = 2 else v = 3); print(v))
+SymTable:
+v --> 0
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+((if a then v = 2 else v = 3); print(v))
+SymTable:
+v --> 0
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+(if a then v = 2 else v = 3)
+print(v)
+SymTable:
+v --> 0
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+a --> true
+Out:
+2
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+undeclared = 1
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+(int a; (int b; (a = (2 + (3 * 5)); (b = (a + 1); print(b)))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int a
+(int b; (a = (2 + (3 * 5)); (b = (a + 1); print(b))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(int b; (a = (2 + (3 * 5)); (b = (a + 1); print(b))))
+SymTable:
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+int b
+(a = (2 + (3 * 5)); (b = (a + 1); print(b)))
+SymTable:
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+(a = (2 + (3 * 5)); (b = (a + 1); print(b)))
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+a = (2 + (3 * 5))
+(b = (a + 1); print(b))
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+
+ExeStack:
+(b = (a + 1); print(b))
+SymTable:
+b --> 0
+a --> 17
+Out:
+FileTable:
+
+ExeStack:
+b = (a + 1)
+print(b)
+SymTable:
+b --> 0
+a --> 17
+Out:
+FileTable:
+
+ExeStack:
+print(b)
+SymTable:
+b --> 18
+a --> 17
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+b --> 18
+a --> 17
+Out:
+18
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+(bool a; (int v; (a = true; ((if a then v = 2 else v = 3); print(v)))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+bool a
+(int v; (a = true; ((if a then v = 2 else v = 3); print(v))))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(int v; (a = true; ((if a then v = 2 else v = 3); print(v))))
+SymTable:
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+int v
+(a = true; ((if a then v = 2 else v = 3); print(v)))
+SymTable:
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+(a = true; ((if a then v = 2 else v = 3); print(v)))
+SymTable:
+v --> 0
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+a = true
+((if a then v = 2 else v = 3); print(v))
+SymTable:
+v --> 0
+a --> false
+Out:
+FileTable:
+
+ExeStack:
+((if a then v = 2 else v = 3); print(v))
+SymTable:
+v --> 0
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+(if a then v = 2 else v = 3)
+print(v)
+SymTable:
+v --> 0
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+a --> true
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+a --> true
+Out:
+2
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+undeclared = 1
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
+ExeStack:
+(int v; (v = 2; print(v)))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+int v
+(v = 2; print(v))
+SymTable:
+Out:
+FileTable:
+
+ExeStack:
+(v = 2; print(v))
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+v = 2
+print(v)
+SymTable:
+v --> 0
+Out:
+FileTable:
+
+ExeStack:
+print(v)
+SymTable:
+v --> 2
+Out:
+FileTable:
+
+ExeStack:
+SymTable:
+v --> 2
+Out:
+2
+FileTable:
+
